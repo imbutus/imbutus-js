@@ -12,7 +12,7 @@ npx imbutus chat "hello" --model gpt-4o
 ```js
 const { Imbutus } = require('imbutus')
 const client = new Imbutus()            // IMBUTUS_API_KEY or saved key
-const list = await client.models()      // GET /v1/models
+const list = await client.models()      // GET /v1/models (needs the key)
 const out = await client.chat('hello')  // POST /v1/chat/completions
 ```
 

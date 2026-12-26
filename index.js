@@ -32,7 +32,7 @@ class Imbutus {
     return data
   }
 
-  models() { return this.request('GET', '/v1/models', undefined, { auth: false }) }
+  models() { return this.request('GET', '/v1/models') }
 
   chat(messages, { model = 'gpt-4o', max_tokens, temperature, ...rest } = {}) {
     if (!this.apiKey) throw new Error('no API key: set IMBUTUS_API_KEY or run `imbutus login <key>`')
