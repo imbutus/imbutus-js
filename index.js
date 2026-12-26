@@ -34,7 +34,7 @@ class Imbutus {
 
   models() { return this.request('GET', '/v1/models') }
 
-  chat(messages, { model = 'gpt-4o', max_tokens, temperature, ...rest } = {}) {
+  chat(messages, { model = 'imbutus/deepseek-v4.1-flash-slow-1214-abliterated', max_tokens, temperature, ...rest } = {}) {
     if (!this.apiKey) throw new Error('no API key: set IMBUTUS_API_KEY or run `imbutus login <key>`')
     const list = typeof messages === 'string' ? [{ role: 'user', content: messages }] : messages
     return this.request('POST', '/v1/chat/completions', { model, messages: list, max_tokens, temperature, ...rest })

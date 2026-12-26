@@ -7,7 +7,7 @@ async function main() {
     console.log(`imbutus — client for imbutus.com (default base URL)
 
   imbutus login <api-key>           save the key to ${CONFIG_PATH} (mode 600)
-  imbutus models                    list model ids
+  imbutus models [--all]            list model ids (imbutus catalog; --all adds claude-*/gpt-* aliases)
   imbutus chat "<text>" [--model M] chat with a model (IMBUTUS_API_KEY or saved key)`)
     return
   }
@@ -19,11 +19,14 @@ async function main() {
   const client = new Imbutus()
   if (cmd === 'models') {
     const d = await client.models()
-    for (const m of d.data || []) console.log(m.id)
+    const all = (d.data || []).map((m) => m.id)
+    // Compatibility aliases (claude-*, gpt-*) carry no slash; the catalog ids are vendor/model.
+    const rows = args.includes('--all') ? all : all.filter((id) => id.includes('/'))
+    for (const id of rows) console.log(id)
     return
   }
   if (cmd === 'chat') {
-    let model = 'gpt-4o'
+    let model = 'imbutus/deepseek-v4.1-flash-slow-1214-abliterated'
     const text = []
     for (let i = 0; i < args.length; i++) {
       if (args[i] === '--model') { model = args[++i]; continue }
