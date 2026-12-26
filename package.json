@@ -1,11 +1,25 @@
 {
   "name": "imbutus",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Client for the imbutus API: uncensored LLMs and agentic security runs on one balance",
   "license": "MIT",
   "main": "index.js",
-  "bin": { "imbutus": "cli.js" },
-  "files": ["index.js", "cli.js", "README.md"],
-  "engines": { "node": ">=18" },
-  "keywords": ["imbutus", "llm", "uncensored", "security", "api"]
+  "bin": {
+    "imbutus": "cli.js"
+  },
+  "files": [
+    "index.js",
+    "cli.js",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "imbutus",
+    "llm",
+    "uncensored",
+    "security",
+    "api"
+  ]
 }
